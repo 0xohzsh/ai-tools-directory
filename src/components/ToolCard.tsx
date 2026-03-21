@@ -8,19 +8,24 @@ function formatNumber(num: number): string {
   return num.toString();
 }
 
-function formatDate(dateStr: string): string {
-  if (!dateStr) return "";
-  const date = new Date(dateStr);
-  const now = new Date();
-  const diffMs = now.getTime() - date.getTime();
-  const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-  if (diffDays === 0) return "today";
-  if (diffDays === 1) return "yesterday";
-  if (diffDays < 30) return `${diffDays}d ago`;
-  if (diffDays < 365) return `${Math.floor(diffDays / 30)}mo ago`;
-  return `${Math.floor(diffDays / 365)}y ago`;
+function getViralTier(stars: number): "hot" | "trending" | null {
+  if (stars >= 10000) return "hot";
+  if (stars >= 3000) return "trending";
+  return null;
 }
+
+const VIRAL_STYLES = {
+  hot: {
+    border: "border-amber-200 bg-amber-50/30",
+    badge: "bg-amber-100 text-amber-700",
+    label: "Popular",
+  },
+  trending: {
+    border: "border-orange-100 bg-orange-50/20",
+    badge: "bg-orange-50 text-orange-600",
+    label: "Rising",
+  },
+} as const;
 
 interface ToolCardProps {
   readonly tool: Tool;
@@ -28,23 +33,39 @@ interface ToolCardProps {
 }
 
 export default function ToolCard({ tool, stats }: ToolCardProps) {
+  const tier = stats ? getViralTier(stats.stars) : null;
+  const viralStyle = tier ? VIRAL_STYLES[tier] : null;
+
   return (
     <a
       href={tool.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col rounded-xl border border-gray-200 bg-white p-5 transition-all hover:border-gray-300 hover:shadow-md"
+      className={`group flex flex-col rounded-xl border p-5 transition-all hover:shadow-md ${
+        viralStyle
+          ? `${viralStyle.border} hover:border-amber-300`
+          : "border-gray-200 bg-white hover:border-gray-300"
+      }`}
     >
-      {/* Top row: icon + type badge */}
+      {/* Top row: icon + badges */}
       <div className="flex items-start justify-between">
         <span className="text-2xl" role="img" aria-label={tool.category}>
           {CATEGORY_ICONS[tool.category]}
         </span>
-        <span
-          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${TYPE_COLORS[tool.type]}`}
-        >
-          {TYPE_LABELS[tool.type]}
-        </span>
+        <div className="flex items-center gap-1.5">
+          {viralStyle && (
+            <span
+              className={`rounded-full px-2 py-0.5 text-xs font-medium ${viralStyle.badge}`}
+            >
+              {viralStyle.label}
+            </span>
+          )}
+          <span
+            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${TYPE_COLORS[tool.type]}`}
+          >
+            {TYPE_LABELS[tool.type]}
+          </span>
+        </div>
       </div>
 
       {/* Name */}
@@ -73,11 +94,6 @@ export default function ToolCard({ tool, stats }: ToolCardProps) {
               </svg>
               {formatNumber(stats.forks)}
             </span>
-            {stats.updatedAt && (
-              <span className="ml-auto" title="Last updated">
-                Updated {formatDate(stats.updatedAt)}
-              </span>
-            )}
           </>
         ) : tool.repo ? (
           <span className="text-gray-300">Loading stats...</span>
