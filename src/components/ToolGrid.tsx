@@ -3,6 +3,7 @@
 import { useState, useMemo } from "react";
 import { Tool, Category, ToolType, GitHubStatsMap } from "@/types";
 import { CATEGORY_ORDER } from "@/lib/categories";
+import { categoryToSlug } from "@/lib/slugs";
 import SearchBar from "./SearchBar";
 import FilterBar from "./FilterBar";
 import ToolCard from "./ToolCard";
@@ -90,9 +91,15 @@ export default function ToolGrid({ tools, stats }: ToolGridProps) {
         <div className="mt-6 space-y-10">
           {grouped.map(({ category, tools: categoryTools }) => (
             <section key={category}>
-              <h2 className="mb-4 text-lg font-semibold text-gray-800">
+              <a
+                href={`/category/${categoryToSlug(category)}`}
+                className="mb-4 inline-flex items-center gap-2 text-lg font-semibold text-gray-800 hover:text-gray-600"
+              >
                 {category}
-              </h2>
+                <svg className="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {categoryTools.map((tool) => (
                   <ToolCard
