@@ -6,7 +6,6 @@ import { CATEGORY_ORDER } from "@/lib/categories";
 import SearchBar from "./SearchBar";
 import FilterBar from "./FilterBar";
 import ToolCard from "./ToolCard";
-import SubmitForm from "./SubmitForm";
 import Header from "./Header";
 
 interface ToolGridProps {
@@ -18,8 +17,6 @@ export default function ToolGrid({ tools, stats }: ToolGridProps) {
   const [search, setSearch] = useState("");
   const [activeCategory, setActiveCategory] = useState<Category | null>(null);
   const [activeType, setActiveType] = useState<ToolType | null>(null);
-  const [showSubmit, setShowSubmit] = useState(false);
-
   // Compute category counts from the full list
   const categoryCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -68,7 +65,7 @@ export default function ToolGrid({ tools, stats }: ToolGridProps) {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <Header toolCount={tools.length} onSubmitClick={() => setShowSubmit(true)} />
+      <Header toolCount={tools.length} />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Search + Filters */}
@@ -125,8 +122,6 @@ export default function ToolGrid({ tools, stats }: ToolGridProps) {
           </div>
         )}
       </main>
-
-      <SubmitForm isOpen={showSubmit} onClose={() => setShowSubmit(false)} />
     </div>
   );
 }
