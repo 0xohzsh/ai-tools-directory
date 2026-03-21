@@ -8,22 +8,42 @@ function formatNumber(num: number): string {
   return num.toString();
 }
 
-function getViralTier(stars: number): "hot" | "trending" | null {
+type ViralTier = "legendary" | "viral" | "hot" | "popular" | "notable" | null;
+
+function getViralTier(stars: number): ViralTier {
+  if (stars >= 100000) return "legendary";
+  if (stars >= 50000) return "viral";
   if (stars >= 10000) return "hot";
-  if (stars >= 3000) return "trending";
+  if (stars >= 5000) return "popular";
+  if (stars >= 1000) return "notable";
   return null;
 }
 
 const VIRAL_STYLES = {
-  hot: {
+  legendary: {
+    border: "border-yellow-300 bg-yellow-50/40",
+    badge: "bg-yellow-100 text-yellow-800",
+    label: "100k+",
+  },
+  viral: {
     border: "border-amber-200 bg-amber-50/30",
     badge: "bg-amber-100 text-amber-700",
-    label: "Popular",
+    label: "50k+",
   },
-  trending: {
-    border: "border-orange-100 bg-orange-50/20",
+  hot: {
+    border: "border-orange-200 bg-orange-50/25",
+    badge: "bg-orange-100 text-orange-700",
+    label: "10k+",
+  },
+  popular: {
+    border: "border-orange-100 bg-orange-50/15",
     badge: "bg-orange-50 text-orange-600",
-    label: "Rising",
+    label: "5k+",
+  },
+  notable: {
+    border: "border-gray-200 bg-white",
+    badge: "bg-gray-100 text-gray-600",
+    label: "1k+",
   },
 } as const;
 
