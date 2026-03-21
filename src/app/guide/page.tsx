@@ -1,9 +1,17 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "How to Use Skills & MCP Servers — AI Tools Directory",
+  title: "How to Install Claude Skills & MCP Servers — Step-by-Step Guide",
   description:
-    "Step-by-step guide to installing and using Claude Code Skills and MCP Servers.",
+    "Learn how to install and create Claude Code Skills and MCP Servers. Covers setup, frontmatter config, scopes, and team sharing with examples.",
+  alternates: {
+    canonical: "/guide",
+  },
+  openGraph: {
+    title: "How to Install Claude Skills & MCP Servers",
+    description:
+      "Step-by-step guide to installing Skills and MCP Servers for Claude Code. Includes setup, config, and team sharing.",
+  },
 };
 
 function Section({
