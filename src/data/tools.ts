@@ -271,6 +271,16 @@ export const tools: readonly Tool[] = [
     repo: "executeautomation/mcp-playwright",
   },
   {
+    id: "agent-qa",
+    name: "Agent QA",
+    description:
+      "Natural-language web and mobile regression testing with persistent test memory.",
+    type: "mcp",
+    category: "MCP Servers",
+    url: "https://github.com/vostride/agent-qa",
+    repo: "vostride/agent-qa",
+  },
+  {
     id: "stealth-browser-mcp",
     name: "Stealth Browser MCP",
     description: "Undetectable browser automation for AI agents.",
